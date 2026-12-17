@@ -28,9 +28,10 @@ workflow PIPELINE_INITIALISATION {
     take:
     version // boolean: Display version and exit
     validate_params // boolean: Boolean whether to validate parameters against the schema at runtime
+    monochrome_logs // boolean: Disable ANSI colour codes in log output
     nextflow_cli_args //   array: List of positional nextflow CLI args
+    pipeline_params //     map: All pipeline parameters, saved to a JSON file
     outdir //  string: The output directory where the results will be saved
-    _input //  string: Path to input samplesheet
     help // boolean: Display help message and exit
     help_full // boolean: Show the full help message
     show_hidden // boolean: Show hidden parameters in the help message
@@ -44,7 +45,7 @@ workflow PIPELINE_INITIALISATION {
 
     // Dump pipeline parameters to a JSON file
     if (outdir) {
-        dumpParametersToJSON(outdir, params)
+        dumpParametersToJSON(outdir, pipeline_params)
     }
 
     checkConfigProvided()
@@ -70,7 +71,7 @@ workflow PIPELINE_INITIALISATION {
 * The nf-core framework
     https://doi.org/10.1038/s41587-020-0439-x
 """
-    command = "nextflow run ${workflow.manifest.name} -profile <docker/singularity/.../institute> --tex file.tex --outdir <OUTDIR>"
+    command = "nextflow run ${workflow.manifest.name} -profile <docker/singularity/.../institute> --input file.tex --outdir <OUTDIR>"
 
     if (help || help_full) {
         help_options = [
@@ -86,13 +87,13 @@ workflow PIPELINE_INITIALISATION {
         log.info(
             paramsHelp(
                 help_options,
-                params.help instanceof String && params.help != "true" ? params.help : "",
+                help instanceof String && help != "true" ? help : "",
             )
         )
         exit(0)
     }
 
-    checkProfileProvided(nextflow_cli_args)
+    checkProfileProvided(nextflow_cli_args, monochrome_logs)
 
     //
     // Print parameter summary to stdout. This will display the parameters

@@ -1,0 +1,43 @@
+name: utils_nfcore_compile-latex_pipeline
+description: |
+  Subworkflows specific to the maxulysse/compile-latex pipeline.
+  PIPELINE_INITIALISATION prints the help and version, and validates the parameters.
+  PIPELINE_COMPLETION prints the summary.
+keywords:
+  - completion
+  - initialisation
+  - parameters
+  - pipeline
+  - validation
+components: []
+input:
+  - version:
+      type: boolean
+      description: Display version and exit
+  - validate_params:
+      type: boolean
+      description: Validate parameters against the schema at runtime
+  - monochrome_logs:
+      type: boolean
+      description: Disable ANSI colour codes in log output
+  - nextflow_cli_args:
+      type: array
+      description: List of positional nextflow CLI args
+  - pipeline_params:
+      type: map
+      description: All pipeline parameters, saved to a JSON file
+  - outdir:
+      type: string
+      description: The output directory where the results will be saved
+  - help:
+      type: boolean
+      description: Display help message and exit
+  - help_full:
+      type: boolean
+      description: Show the full help message
+  - show_hidden:
+      type: boolean
+      description: Show hidden parameters in the help message
+output: []
+authors:
+  - "@maxulysse"

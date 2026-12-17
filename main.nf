@@ -44,9 +44,10 @@ workflow {
     PIPELINE_INITIALISATION(
         params.version,
         params.validate_params,
+        params.monochrome_logs,
         args,
+        params,
         params.outdir,
-        params.input,
         params.help,
         params.help_full,
         params.show_hidden,
