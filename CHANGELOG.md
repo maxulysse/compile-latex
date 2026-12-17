@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#27](https://github.com/maxulysse/compile-latex/pull/27) - Run `nf-core pipelines lint --release` only on release events, not on PRs to `main`
 - [#28](https://github.com/maxulysse/compile-latex/pull/28) - Update `nf-core-utils` to 0.8.0
 - [#28](https://github.com/maxulysse/compile-latex/pull/28) - Pin the `texlive` image to `TL2026-2026-12-13-full`
+- [#29](https://github.com/maxulysse/compile-latex/pull/29) - Template update for nf-core/tools version 4.2.2
 
 ### Fixed
 

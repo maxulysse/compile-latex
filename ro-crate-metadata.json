@@ -1,29 +1,33 @@
 {
     "@context": [
-        "https://w3id.org/ro/crate/1.1/context",
-        {
-            "GithubService": "https://w3id.org/ro/terms/test#GithubService",
-            "JenkinsService": "https://w3id.org/ro/terms/test#JenkinsService",
-            "PlanemoEngine": "https://w3id.org/ro/terms/test#PlanemoEngine",
-            "TestDefinition": "https://w3id.org/ro/terms/test#TestDefinition",
-            "TestInstance": "https://w3id.org/ro/terms/test#TestInstance",
-            "TestService": "https://w3id.org/ro/terms/test#TestService",
-            "TestSuite": "https://w3id.org/ro/terms/test#TestSuite",
-            "TravisService": "https://w3id.org/ro/terms/test#TravisService",
-            "definition": "https://w3id.org/ro/terms/test#definition",
-            "engineVersion": "https://w3id.org/ro/terms/test#engineVersion",
-            "instance": "https://w3id.org/ro/terms/test#instance",
-            "resource": "https://w3id.org/ro/terms/test#resource",
-            "runsOn": "https://w3id.org/ro/terms/test#runsOn"
-        }
+        "https://w3id.org/ro/crate/1.3/context",
+        "https://w3id.org/ro/terms/test"
     ],
     "@graph": [
         {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.3"
+            }
+        },
+        {
             "@id": "./",
             "@type": "Dataset",
+            "conformsTo": [
+                {
+                    "@id": "https://w3id.org/workflowhub/workflow-ro-crate/1.1"
+                },
+                {
+                    "@id": "https://w3id.org/ro/wftest/0.2"
+                }
+            ],
             "creativeWorkStatus": "InProgress",
-            "datePublished": "2026-04-17T10:03:08+00:00",
-            "description": "<h1>\n  <picture>\n    <img alt=\"compile-latex\" src=\"assets/pictures/compile-latex_logo.png\">\n  </picture>\n</h1>\n\n# maxulysse/compile-latex\n\n[![Open in GitHub Codespaces](https://img.shields.io/badge/Open_In_GitHub_Codespaces-black?labelColor=grey&logo=github)](https://github.com/codespaces/new/maxulysse/compile-latex)\n[![GitHub Actions CI Status](https://github.com/maxulysse/compile-latex/actions/workflows/nf-test.yml/badge.svg)](https://github.com/maxulysse/compile-latex/actions/workflows/nf-test.yml)\n[![GitHub Actions Linting Status](https://github.com/maxulysse/compile-latex/actions/workflows/linting.yml/badge.svg)](https://github.com/maxulysse/compile-latex/actions/workflows/linting.yml)[![Cite with Zenodo](http://img.shields.io/badge/DOI-10.5281/zenodo.1155669-1073c8?labelColor=000000)](https://doi.org/10.5281/zenodo.1155669)\n[![nf-test](https://img.shields.io/badge/unit_tests-nf--test-337ab7.svg)](https://www.nf-test.com)\n\n[![Nextflow](https://img.shields.io/badge/version-%E2%89%A525.10.4-green?style=flat&logo=nextflow&logoColor=white&color=%230DC09D&link=https%3A%2F%2Fnextflow.io)](https://www.nextflow.io/)\n[![nf-core template version](https://img.shields.io/badge/nf--core_template-3.5.2-green?style=flat&logo=nfcore&logoColor=white&color=%2324B064&link=https%3A%2F%2Fnf-co.re)](https://github.com/nf-core/tools/releases/tag/3.5.2)\n[![run with docker](https://img.shields.io/badge/run%20with-docker-0db7ed?labelColor=000000&logo=docker)](https://www.docker.com/)\n[![run with singularity](https://img.shields.io/badge/run%20with-singularity-1d355c.svg?labelColor=000000)](https://sylabs.io/docs/)\n[![Launch on Seqera Platform](https://img.shields.io/badge/Launch%20%F0%9F%9A%80-Seqera%20Platform-%234256e7)](https://cloud.seqera.io/launch?pipeline=https://github.com/maxulysse/compile-latex)\n\n## Introduction\n\n**maxulysse/compile-latex** is a lightweight Nextflow pipeline that compiles LaTeX documents into PDF using XeLaTeX.\n\n## Usage\n\n> [!NOTE]\n> If you are new to Nextflow and nf-core, please refer to [this page](https://nf-co.re/docs/usage/installation) on how to set-up Nextflow. Make sure to [test your setup](https://nf-co.re/docs/usage/introduction#how-to-run-a-pipeline) with `-profile test` before running the workflow on actual data.\n\nProvide the input tex file with the `--input` parameter.\n\nRun the pipeline using:\n\n```bash\nnextflow run maxulysse/compile-latex \\\n   -profile <docker/singularity/.../institute> \\\n   --input file.tex \\\n   --outdir <OUTDIR>\n```\n\n> [!WARNING]\n> Please provide pipeline parameters via the CLI or Nextflow `-params-file` option. Custom config files including those provided by the `-c` Nextflow option can be used to provide any configuration _**except for parameters**_; see [docs](https://nf-co.re/docs/usage/getting_started/configuration#custom-configuration-files).\n\n## Main parameters\n\n- `--input`: Path to the input `.tex` file.\n- `--outdir`: Output directory for results and reports.\n- `--outname`: Optional output PDF filename.\n- `--biblio`: Path to bibliography file (default: `assets/biblio.bib`).\n- `--pictures`: Path to image folder (default: `assets/pictures`).\n\n## Output\n\nAfter completion, the output directory contains:\n\n- Compiled PDF file (`<FILE>.pdf` or `--outname` if provided)\n- `pipeline_info/` with execution reports (`execution_report`, `execution_timeline`, `execution_trace`, `pipeline_dag`) and run parameters (`params.json`)\n\nExample: [example.pdf](https://github.com/maxulysse/compile-latex/blob/main/example.pdf)\n\n## Credits\n\nmaxulysse/compile-latex was originally written by Maxime U Garcia for his own usage.\nAnd testing around things with Nextflow and nf-core.\n\n## Contributions and Support\n\nIf you would like to contribute to this pipeline, please see the [contributing guidelines](.github/CONTRIBUTING.md).\n\n## Citations\n\nIf you use maxulysse/compile-latex for your analysis, please cite it using the following doi: [10.5281/zenodo.1155669](https://doi.org/10.5281/zenodo.1155669)\n\nThis pipeline uses code and infrastructure developed and maintained by the [nf-core](https://nf-co.re) community, reused here under the [MIT license](https://github.com/nf-core/tools/blob/main/LICENSE).\n\n> **The nf-core framework for community-curated bioinformatics pipelines.**\n>\n> Philip Ewels, Alexander Peltzer, Sven Fillinger, Harshil Patel, Johannes Alneberg, Andreas Wilm, Maxime Ulysse Garcia, Paolo Di Tommaso & Sven Nahnsen.\n>\n> _Nat Biotechnol._ 2020 Feb 13. doi: [10.1038/s41587-020-0439-x](https://dx.doi.org/10.1038/s41587-020-0439-x).\n",
+            "datePublished": "2026-12-17T12:47:53+00:00",
+            "description": "<h1>\n  <picture>\n    <img alt=\"compile-latex\" src=\"assets/pictures/compile-latex_logo.png\">\n  </picture>\n</h1>\n\n# maxulysse/compile-latex\n\n[![Open in GitHub Codespaces](https://img.shields.io/badge/Open_In_GitHub_Codespaces-black?labelColor=grey&logo=github)](https://github.com/codespaces/new/maxulysse/compile-latex)\n[![GitHub Actions CI Status](https://github.com/maxulysse/compile-latex/actions/workflows/nf-test.yml/badge.svg)](https://github.com/maxulysse/compile-latex/actions/workflows/nf-test.yml)\n[![GitHub Actions Linting Status](https://github.com/maxulysse/compile-latex/actions/workflows/linting.yml/badge.svg)](https://github.com/maxulysse/compile-latex/actions/workflows/linting.yml)[![Cite with Zenodo](http://img.shields.io/badge/DOI-10.5281/zenodo.1155669-1073c8?labelColor=000000)](https://doi.org/10.5281/zenodo.1155669)\n[![nf-test](https://img.shields.io/badge/unit_tests-nf--test-337ab7.svg)](https://www.nf-test.com)\n\n[![Nextflow](https://img.shields.io/badge/version-%E2%89%A525.10.4-green?style=flat&logo=nextflow&logoColor=white&color=%230DC09D&link=https%3A%2F%2Fnextflow.io)](https://www.nextflow.io/)\n[![nf-core template version](https://img.shields.io/badge/nf--core_template-4.2.2-green?style=flat&logo=nfcore&logoColor=white&color=%2324B064&link=https%3A%2F%2Fnf-co.re)](https://github.com/nf-core/tools/releases/tag/4.2.2)\n[![run with docker](https://img.shields.io/badge/run%20with-docker-0db7ed?labelColor=000000&logo=docker)](https://www.docker.com/)\n[![run with singularity](https://img.shields.io/badge/run%20with-singularity-1d355c.svg?labelColor=000000)](https://sylabs.io/docs/)\n[![Launch on Seqera Platform](https://img.shields.io/badge/Launch%20%F0%9F%9A%80-Seqera%20Platform-%234256e7)](https://cloud.seqera.io/launch?pipeline=https://github.com/maxulysse/compile-latex)\n\n## Introduction\n\n**maxulysse/compile-latex** is a lightweight Nextflow pipeline that compiles LaTeX documents into PDF using XeLaTeX.\n\n## Usage\n\n> [!NOTE]\n> If you are new to Nextflow and nf-core, please refer to [this page](https://nf-co.re/docs/get_started/environment_setup/overview) on how to set-up Nextflow. Make sure to [test your setup](https://nf-co.re/docs/get_started/run-your-first-pipeline) with `-profile test` before running the workflow on actual data.\n\nProvide the input tex file with the `--input` parameter.\n\nRun the pipeline using:\n\n```bash\nnextflow run maxulysse/compile-latex \\\n   -profile <docker/singularity/.../institute> \\\n   --input file.tex \\\n   --outdir <OUTDIR>\n```\n\n> [!WARNING]\n> Please provide pipeline parameters via the CLI or Nextflow `-params-file` option. Custom config files including those provided by the `-c` Nextflow option can be used to provide any configuration _**except for parameters**_; see [docs](https://nf-co.re/docs/running/run-pipelines#using-parameter-files).\n\n## Main parameters\n\n- `--input`: Path to the input `.tex` file.\n- `--outdir`: Output directory for results and reports.\n- `--outname`: Optional output PDF filename.\n- `--biblio`: Path to bibliography file (default: `assets/biblio.bib`).\n- `--pictures`: Path to image folder (default: `assets/pictures`).\n\n## Output\n\nAfter completion, the output directory contains:\n\n- Compiled PDF file (`<FILE>.pdf` or `--outname` if provided)\n- `pipeline_info/` with execution reports (`execution_report`, `execution_timeline`, `execution_trace`, `pipeline_dag`) and run parameters (`params.json`)\n\nExample: [example.pdf](https://github.com/maxulysse/compile-latex/blob/main/example.pdf)\n\n## Credits\n\nmaxulysse/compile-latex was originally written by Maxime U Garcia for his own usage.\nAnd testing around things with Nextflow and nf-core.\n\n## Contributions and Support\n\nIf you would like to contribute to this pipeline, please see the [contributing guidelines](docs/CONTRIBUTING.md).\n\n## Citations\n\nIf you use maxulysse/compile-latex for your analysis, please cite it using the following doi: [10.5281/zenodo.1155669](https://doi.org/10.5281/zenodo.1155669)\n\nThis pipeline uses code and infrastructure developed and maintained by the [nf-core](https://nf-co.re) community, reused here under the [MIT license](https://github.com/nf-core/tools/blob/main/LICENSE).\n\n> **The nf-core framework for community-curated bioinformatics pipelines.**\n>\n> Philip Ewels, Alexander Peltzer, Sven Fillinger, Harshil Patel, Johannes Alneberg, Andreas Wilm, Maxime Ulysse Garcia, Paolo Di Tommaso & Sven Nahnsen.\n>\n> _Nat Biotechnol._ 2020 Feb 13. doi: [10.1038/s41587-020-0439-x](https://dx.doi.org/10.1038/s41587-020-0439-x).\n",
             "hasPart": [
                 {
                     "@id": "main.nf"
@@ -33,6 +37,9 @@
                 },
                 {
                     "@id": "conf/"
+                },
+                {
+                    "@id": "docs/"
                 },
                 {
                     "@id": "modules/"
@@ -81,25 +88,10 @@
             },
             "mentions": [
                 {
-                    "@id": "#cc51b6a1-3bf2-479b-9f16-d232c4cd20dc"
+                    "@id": "#16b9438c-b12b-4b0f-926b-f904492a81c3"
                 }
             ],
             "name": "maxulysse/compile-latex"
-        },
-        {
-            "@id": "ro-crate-metadata.json",
-            "@type": "CreativeWork",
-            "about": {
-                "@id": "./"
-            },
-            "conformsTo": [
-                {
-                    "@id": "https://w3id.org/ro/crate/1.1"
-                },
-                {
-                    "@id": "https://w3id.org/workflowhub/workflow-ro-crate/1.0"
-                }
-            ]
         },
         {
             "@id": "main.nf",
@@ -108,19 +100,18 @@
                 "SoftwareSourceCode",
                 "ComputationalWorkflow"
             ],
-            "creator": [
+            "author": [
                 {
-                    "@id": "#max.u.garcia@gmail.com"
-                },
+                    "@id": "https://orcid.org/0000-0003-2827-9261"
+                }
+            ],
+            "contributor": [
                 {
-                    "@id": "#max.u.garcia@gmail.com"
-                },
-                {
-                    "@id": "#max.u.garcia@gmail.com"
+                    "@id": "https://orcid.org/0000-0003-2827-9261"
                 }
             ],
             "dateCreated": "",
-            "dateModified": "2026-04-17T12:03:08Z",
+            "dateModified": "2026-12-17T13:47:53Z",
             "dct:conformsTo": "https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE/",
             "keywords": [
                 "nf-core",
@@ -131,7 +122,7 @@
             ],
             "maintainer": [
                 {
-                    "@id": "#max.u.garcia@gmail.com"
+                    "@id": "https://orcid.org/0000-0003-2827-9261"
                 }
             ],
             "name": [
@@ -164,11 +155,20 @@
             "version": "!>=25.10.4"
         },
         {
-            "@id": "#cc51b6a1-3bf2-479b-9f16-d232c4cd20dc",
+            "@id": "https://w3id.org/workflowhub/workflow-ro-crate/1.1",
+            "@type": [
+                "CreativeWork",
+                "Profile"
+            ],
+            "name": "Workflow RO-Crate",
+            "version": "1.1"
+        },
+        {
+            "@id": "#16b9438c-b12b-4b0f-926b-f904492a81c3",
             "@type": "TestSuite",
             "instance": [
                 {
-                    "@id": "#08557f61-1b49-4620-8bc3-75aa7ecbbc3d"
+                    "@id": "#325bd630-1b8f-4dac-a284-6ff9412124eb"
                 }
             ],
             "mainEntity": {
@@ -177,7 +177,16 @@
             "name": "Test suite for maxulysse/compile-latex"
         },
         {
-            "@id": "#08557f61-1b49-4620-8bc3-75aa7ecbbc3d",
+            "@id": "https://w3id.org/ro/wftest/0.2",
+            "@type": [
+                "CreativeWork",
+                "Profile"
+            ],
+            "name": "Workflow Testing RO-Crate",
+            "version": "0.2"
+        },
+        {
+            "@id": "#325bd630-1b8f-4dac-a284-6ff9412124eb",
             "@type": "TestInstance",
             "name": "GitHub Actions workflow for testing maxulysse/compile-latex",
             "resource": "repos/maxulysse/compile-latex/actions/workflows/nf-test.yml",
@@ -203,6 +212,11 @@
             "@id": "conf/",
             "@type": "Dataset",
             "description": "Configuration files"
+        },
+        {
+            "@id": "docs/",
+            "@type": "Dataset",
+            "description": "Markdown files for documenting the pipeline"
         },
         {
             "@id": "modules/",
@@ -276,10 +290,11 @@
             "url": "https://nf-co.re/"
         },
         {
-            "@id": "#max.u.garcia@gmail.com",
+            "@id": "https://orcid.org/0000-0003-2827-9261",
             "@type": "Person",
             "email": "max.u.garcia@gmail.com",
-            "name": "Maxime U Garcia"
+            "name": "Maxime U Garcia",
+            "url": "https://github.com/maxulysse"
         }
     ]
 }
