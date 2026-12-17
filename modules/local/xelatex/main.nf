@@ -1,7 +1,7 @@
 process XELATEX {
     tag { tex }
 
-    container 'docker.io/texlive/texlive:latest'
+    container 'registry.gitlab.com/islandoftex/images/texlive:TL2026-2026-12-13-full'
 
     input:
     path tex
