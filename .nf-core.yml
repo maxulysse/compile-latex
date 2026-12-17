@@ -32,7 +32,7 @@ lint:
   pipeline_name_conventions: false
   schema_lint: false
   template_strings: false
-nf_core_version: 4.2.1
+nf_core_version: 4.2.2
 repository_type: pipeline
 template:
   author: Maxime Garcia
